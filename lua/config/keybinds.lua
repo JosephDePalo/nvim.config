@@ -89,7 +89,11 @@ vim.api.nvim_create_autocmd("LspAttach", {
 })
 
 noremap("<leader>cf", function()
-	require("conform").format({ async = true })
+	pcall(require("conform").format, {
+		lsp_fallback = true,
+		-- notify_on_error = false,
+		async = true,
+	})
 end, { desc = "Code Format" })
 noremap("<leader>cl", "<cmd>LspInfo<CR>", { desc = "Show LSP Info" })
 noremap("<leader>cm", "<cmd>Mason<CR>", { desc = "Open Mason" })
