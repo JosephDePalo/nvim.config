@@ -1,0 +1,84 @@
+vim.g.mapleader = " "
+vim.g.localmapleader = " "
+
+local function noremap(keys, func, opts)
+	vim.keymap.set("n", keys, func, opts)
+end
+
+noremap("<Esc>", function()
+	vim.cmd.nohlsearch()
+
+	vim.cmd.pclose()
+	local win_id = vim.api.nvim_get_current_win()
+	local config = vim.api.nvim_win_get_config(win_id)
+	if config.relative ~= "" then
+		vim.api.nvim_win_close(win_id, false)
+	end
+end, { desc = "Clear Highlights & Close Floating" })
+
+noremap("<leader>e", function()
+	vim.cmd.Ex(".")
+end, { desc = "Explorer at CWD" })
+noremap("<leader>E", function()
+	vim.cmd.Ex("%:h")
+end, { desc = "Explorer at Buffer Path" })
+
+noremap("<leader>bd", "<cmd>bdelete<CR>", { desc = "Delete Buffer" })
+noremap("<S-h>", "<cmd>bprevious<CR>", { desc = "Previous Buffer" })
+noremap("<S-l>", "<cmd>bnext<CR>", { desc = "Next Buffer" })
+
+noremap("<C-h>", "<C-w>h", { desc = "Go to Left Window", remap = true })
+noremap("<C-j>", "<C-w>j", { desc = "Go to Lower Window", remap = true })
+noremap("<C-k>", "<C-w>k", { desc = "Go to Upper Window", remap = true })
+noremap("<C-l>", "<C-w>l", { desc = "Go to Right Window", remap = true })
+
+noremap("<leader>|", "<cmd>vsplit<CR>", { desc = "Vertical Split" })
+noremap("<leader>-", "<cmd>split<CR>", { desc = "Horizontal Split" })
+noremap("<leader>wd", "<cmd>close<CR>", { desc = "Close Window" })
+
+local builtin = require("telescope.builtin")
+noremap("<leader>ff", builtin.find_files, { desc = "Search Files" })
+noremap("<leader>fg", builtin.live_grep, { desc = "Live Grep" })
+noremap("<leader>fb", builtin.buffers, { desc = "Search Buffers" })
+noremap("<leader>fh", builtin.help_tags, { desc = "Search Help Tags" })
+
+vim.api.nvim_create_autocmd("LspAttach", {
+	group = vim.api.nvim_create_augroup("UserLspConfig", {}),
+	callback = function(ev)
+		local function lspmap(keys, func, desc)
+			vim.keymap.set("n", keys, func, { buffer = ev.buf, desc = desc })
+		end
+		lspmap("<leader>cd", vim.diagnostic.open_float, "Show Diagnostic")
+
+		lspmap("[d", vim.diagnostic.goto_prev, "Previous Diagnostic")
+		lspmap("]d", vim.diagnostic.goto_next, "Next Diagnostic")
+		lspmap("[w", function()
+			vim.diagnostic.goto_prev({
+				severity = vim.diagnostic.severity.WARN,
+			})
+		end, "Previous Warning")
+		lspmap("]w", function()
+			vim.diagnostic.goto_next({
+				severity = vim.diagnostic.severity.WARN,
+			})
+		end, "Next Warning")
+		lspmap("[e", function()
+			vim.diagnostic.goto_prev({
+				severity = vim.diagnostic.severity.ERROR,
+			})
+		end, "Previous Error")
+		lspmap("]e", function()
+			vim.diagnostic.goto_next({
+				severity = vim.diagnostic.severity.ERROR,
+			})
+		end, "Next Error")
+
+		lspmap("<leader>cl", vim.diagnostic.setloclist, "List Diagnostics")
+		lspmap("<leader>cr", vim.lsp.buf.rename, "Rename Symbol")
+		lspmap("<leader>ca", vim.lsp.buf.code_action, "Code Actions")
+	end,
+})
+
+noremap("<leader>cf", function()
+	require("conform").format({ async = true })
+end, { desc = "Code Format" })
