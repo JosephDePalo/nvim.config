@@ -16,14 +16,13 @@ noremap("<Esc>", function()
 	end
 end, { desc = "Clear Highlights & Close Floating" })
 
-noremap("<leader>e", function()
-	vim.cmd.Ex(".")
-end, { desc = "Explorer at CWD" })
-noremap("<leader>E", function()
-	vim.cmd.Ex("%:h")
-end, { desc = "Explorer at Buffer Path" })
+noremap("<leader>e", "<cmd>NvimTreeOpen<CR>", { desc = "Explorer at CWD" })
 
-noremap("<leader>bd", "<cmd>bdelete<CR>", { desc = "Delete Buffer" })
+noremap(
+	"<leader>bd",
+	"<cmd>bp<bar>sp<bar>bn<bar>bd<CR>",
+	{ desc = "Delete Buffer" }
+)
 noremap("<S-h>", "<cmd>bprevious<CR>", { desc = "Previous Buffer" })
 noremap("<S-l>", "<cmd>bnext<CR>", { desc = "Next Buffer" })
 
@@ -36,11 +35,21 @@ noremap("<leader>|", "<cmd>vsplit<CR>", { desc = "Vertical Split" })
 noremap("<leader>-", "<cmd>split<CR>", { desc = "Horizontal Split" })
 noremap("<leader>wd", "<cmd>close<CR>", { desc = "Close Window" })
 
+noremap("<leader>tn", "<cmd>tabnew<CR>", { desc = "New Tab" })
+noremap("<leader>td", "<cmd>tabclose<CR>", { desc = "Close Tab" })
+noremap("<leader>[t", "<cmd>tabprevious<CR>", { desc = "Previous Tab" })
+noremap("<leader>]t", "<cmd>tabnext<CR>", { desc = "Next Tab" })
+
 local builtin = require("telescope.builtin")
 noremap("<leader>ff", builtin.find_files, { desc = "Search Files" })
 noremap("<leader>fg", builtin.live_grep, { desc = "Live Grep" })
 noremap("<leader>fb", builtin.buffers, { desc = "Search Buffers" })
 noremap("<leader>fh", builtin.help_tags, { desc = "Search Help Tags" })
+noremap("<leader>fc", function()
+	builtin.find_files({ cwd = vim.fn.stdpath("config") })
+end, { desc = "Search Config Files" })
+
+noremap("<leader>g", "<cmd>LazyGit<CR>", { desc = "Open LazyGit" })
 
 vim.api.nvim_create_autocmd("LspAttach", {
 	group = vim.api.nvim_create_augroup("UserLspConfig", {}),
@@ -82,3 +91,5 @@ vim.api.nvim_create_autocmd("LspAttach", {
 noremap("<leader>cf", function()
 	require("conform").format({ async = true })
 end, { desc = "Code Format" })
+noremap("<leader>cl", "<cmd>LspInfo<CR>", { desc = "Show LSP Info" })
+noremap("<leader>cm", "<cmd>Mason<CR>", { desc = "Open Mason" })
