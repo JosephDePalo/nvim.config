@@ -9,7 +9,6 @@ end
 
 local elements = {
 	"Normal",
-	-- "NormalFloat",
 	"TabLineFill",
 	"SignColumn",
 	"DiagnosticSignWarn",
