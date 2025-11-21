@@ -18,11 +18,6 @@ end, { desc = "Clear Highlights & Close Floating" })
 
 noremap("<leader>e", "<cmd>NvimTreeOpen<CR>", { desc = "Explorer at CWD" })
 
-noremap(
-	"<leader>bd",
-	"<cmd>bp<bar>sp<bar>bn<bar>bd<CR>",
-	{ desc = "Delete Buffer" }
-)
 noremap("<S-h>", "<cmd>bprevious<CR>", { desc = "Previous Buffer" })
 noremap("<S-l>", "<cmd>bnext<CR>", { desc = "Next Buffer" })
 
@@ -48,6 +43,9 @@ noremap("<leader>fh", builtin.help_tags, { desc = "Search Help Tags" })
 noremap("<leader>fc", function()
 	builtin.find_files({ cwd = vim.fn.stdpath("config") })
 end, { desc = "Search Config Files" })
+noremap("<leader>fF", function()
+	builtin.find_files({ cwd = vim.fn.expand("~") })
+end, { desc = "Search Home Directory" })
 
 noremap("<leader>g", "<cmd>LazyGit<CR>", { desc = "Open LazyGit" })
 
@@ -97,3 +95,5 @@ noremap("<leader>cf", function()
 end, { desc = "Code Format" })
 noremap("<leader>cl", "<cmd>LspInfo<CR>", { desc = "Show LSP Info" })
 noremap("<leader>cm", "<cmd>Mason<CR>", { desc = "Open Mason" })
+
+vim.keymap.set("t", "<Esc>", "<C-\\><C-n>", { desc = "Enter Normal Mode" })
