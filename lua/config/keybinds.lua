@@ -1,6 +1,3 @@
-vim.g.mapleader = " "
-vim.g.localmapleader = " "
-
 local function noremap(keys, func, opts)
 	vim.keymap.set("n", keys, func, opts)
 end
@@ -18,8 +15,8 @@ end, { desc = "Clear Highlights & Close Floating" })
 
 noremap("<leader>e", "<cmd>NvimTreeOpen<CR>", { desc = "Explorer at CWD" })
 
-noremap("<S-h>", "<cmd>bprevious<CR>", { desc = "Previous Buffer" })
-noremap("<S-l>", "<cmd>bnext<CR>", { desc = "Next Buffer" })
+noremap("<S-h>", "<cmd>BufferLineCyclePrev<CR>", { desc = "Previous Buffer" })
+noremap("<S-l>", "<cmd>BufferLineCycleNext<CR>", { desc = "Next Buffer" })
 
 noremap("<C-h>", "<C-w>h", { desc = "Go to Left Window", remap = true })
 noremap("<C-j>", "<C-w>j", { desc = "Go to Lower Window", remap = true })
