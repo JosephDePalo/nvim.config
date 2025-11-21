@@ -31,4 +31,4 @@ vim.opt.tabstop = 2
 vim.opt.softtabstop = 2
 vim.opt.shiftwidth = 2
 vim.opt.textwidth = 79
-vim.opt.laststatus = 3
+vim.opt.laststatus = 0
