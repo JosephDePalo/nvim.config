@@ -12,6 +12,7 @@ return {
 			lua = { "stylua" },
 			python = { "black" },
 			javascript = { "prettier", stop_after_first = true },
+			tex = { "tex-fmt" },
 		},
 		-- Set default options
 		default_format_opts = {

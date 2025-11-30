@@ -17,6 +17,7 @@ noremap("<leader>e", "<cmd>NvimTreeOpen<CR>", { desc = "Explorer at CWD" })
 
 noremap("<S-h>", "<cmd>BufferLineCyclePrev<CR>", { desc = "Previous Buffer" })
 noremap("<S-l>", "<cmd>BufferLineCycleNext<CR>", { desc = "Next Buffer" })
+noremap("<leader>bd", "<cmd>Bdelete<CR>", { desc = "Close Buffer" })
 
 noremap("<C-h>", "<C-w>h", { desc = "Go to Left Window", remap = true })
 noremap("<C-j>", "<C-w>j", { desc = "Go to Lower Window", remap = true })
@@ -45,6 +46,20 @@ noremap("<leader>fF", function()
 end, { desc = "Search Home Directory" })
 
 noremap("<leader>g", "<cmd>LazyGit<CR>", { desc = "Open LazyGit" })
+
+noremap("<C-k>", function()
+	vim.cmd("vertical Man " .. vim.fn.expand("<cword>"))
+end, { silent = true, desc = "Open Man Page for Word" })
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = { "man", "help", "qf" },
+	callback = function(event)
+		vim.keymap.set("n", "q", "<cmd>bdelete<CR>", {
+			buffer = event.buf,
+			silent = true,
+			desc = "Close buffer and window",
+		})
+	end,
+})
 
 vim.api.nvim_create_autocmd("LspAttach", {
 	group = vim.api.nvim_create_augroup("UserLspConfig", {}),
